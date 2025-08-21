@@ -1,0 +1,46 @@
+Người chơi cục bộ = trò chơi: GetService("Người chơi")
+local LocalPlayer = Người chơi.LocalPlayer
+PlayerGui cục bộ = LocalPlayer:WaitForChild("PlayerGui")
+
+-- Tạo ScreenGui
+screenGui cục bộ = Instance.new("ScreenGui")
+screenGui.Name = "PasswordGui"
+screenGui.Parent = PlayerGui
+
+-- Tạo Khung
+khung cục bộ = Instance.new("Khung")
+khung.Kích thước = UDim2.new(0, 300, 0, 150)
+khung.Vị trí = UDim2.mới(0,5, -150, 0,5, -75)
+khung.BackgroundColor3 = Color3.fromRGB(25,25,25)
+frame.Parent = screenGui
+
+-- Tạo TextBox để nhập mật khẩu
+hộp văn bản cục bộ = Instance.new("Hộp văn bản")
+textBox.Size = UDim2.new(0, 200, 0, 40)
+textBox.Position = UDim2.new(0,5, -100, 0,3, 0)
+textBox.PlaceholderText = "Nhập mật khẩu..."
+textBox.ClearTextOnFocus = đúng
+Hộp văn bản. Văn bản = ""
+textBox.Parent = khung
+
+-- Tạo Button xác nhận
+nút cục bộ = Instance.new("TextButton")
+button.Size = UDim2.new(0, 100, 0, 40)
+button.Position = UDim2.new(0,5, -50, 0,65, 0)
+button.Text = "Xác nhận"
+button.Parent = khung
+
+-- Mật khẩu đúng
+local correctPassword = "giahieu75"
+
+-- Kiểm tra mật khẩu
+button.MouseButton1Click:Connect(function()
+    nếu textBox.Text == correctPassword thì
+        screenGui:Destroy() -- ẩn GUI sau khi nhập đúng
+        -- Chạy tập lệnh gốc
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/vesaulotxac9-collab/Vipvay/refs/heads/main/kemdau"))()
+    khác
+        Hộp văn bản. Văn bản = ""
+        textBox.PlaceholderText = "Sai mật khẩu!"
+    kết thúc
+kết thúc)
